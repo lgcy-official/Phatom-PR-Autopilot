@@ -1,0 +1,22 @@
+name: 'PR Autopilot'
+description: 'AI-powered architecture-aware PR reviews using Gemini 3 Flash'
+inputs:
+  pr_url:
+    description: 'The URL of the PR to review'
+    required: true
+    default: ${{ github.event.pull_request.html_url }}
+  google_api_key:
+    description: 'Google AI API Key'
+    required: true
+  github_token:
+    description: 'GitHub token for posting comments'
+    required: true
+runs:
+  using: 'composite'
+  steps:
+    - name: Run Autopilot
+      shell: bash
+      run: node ${{ github.action_path }}/dist/index.js review ${{ inputs.pr_url }}
+      env:
+        GOOGLE_API_KEY: ${{ inputs.google_api_key }}
+        GITHUB_TOKEN: ${{ inputs.github_token }}
