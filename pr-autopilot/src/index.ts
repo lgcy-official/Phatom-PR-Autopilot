@@ -3,7 +3,7 @@
 import { Command } from 'commander';
 import { parsePRUrl, GitHubClient } from './github';
 import { ContextBuilder } from './context';
-import { GeminiClient } from './gemini';
+import { CodexClient } from './gemini';
 import { MarkdownFormatter } from './formatter';
 import * as dotenv from 'dotenv';
 
@@ -24,10 +24,10 @@ program
   .action(async (url, options) => {
     try {
       const githubToken = process.env.GITHUB_TOKEN;
-      const googleApiKey = process.env.GOOGLE_API_KEY;
+      const codexApiKey = process.env.CODEX_API_KEY;
 
-      if (!googleApiKey) {
-        throw new Error('GOOGLE_API_KEY environment variable is required');
+      if (!codexApiKey) {
+        throw new Error('CODEX_API_KEY environment variable is required');
       }
 
       console.log(`🔍 Ingesting PR: ${url}...`);
@@ -40,9 +40,9 @@ program
       const contextBuilder = new ContextBuilder(github);
       const context = await contextBuilder.buildContext(prCtx, diff);
 
-      console.log('🤖 Analyzing with Gemini 3 Flash...');
-      const gemini = new GeminiClient(googleApiKey);
-      const review = await gemini.analyzePR(diff, context);
+      console.log('🤖 Analyzing with Codex Turbo...');
+      const codex = new CodexClient(codexApiKey);
+      const review = await codex.analyzePR(diff, context);
 
       const summaryMarkdown = MarkdownFormatter.formatTopComment(review);
 

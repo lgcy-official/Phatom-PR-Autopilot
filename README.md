@@ -4,7 +4,7 @@
   <p><b>AI-powered architecture reviews that fly your PRs to production.</b></p>
 
   <p>
-    <img src="https://img.shields.io/badge/Gemini_2.5_Flash-8E75B2?style=for-the-badge&logo=google&logoColor=white" alt="Gemini" />
+    <img src="https://img.shields.io/badge/Codex_Turbo-8E75B2?style=for-the-badge&logo=openai&logoColor=white" alt="Codex" />
     <img src="https://img.shields.io/badge/Next.js_15-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
     <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
     <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind" />
@@ -44,7 +44,7 @@ PR Autopilot isn't just a linter; it's an **AI Co-pilot for Architecture**. It u
 
 ### 1. Prerequisites
 - Node.js 18+
-- A Google Gemini API Key
+- A Codex API Key
 - (Optional) A GitHub Fine-grained Personal Access Token
 
 ### 2. Running the Web Application (Recommended)
@@ -70,7 +70,7 @@ node dist/index.js review <YOUR_GITHUB_PR_URL>
 ---
 
 ## 🧠 Tech Stack
-- **AI Core:** Google Gemini 2.5 Flash
+- **AI Core:** Codex Turbo
 - **Frontend:** Next.js 15 (App Router), Framer Motion, Lucide React
 - **Styling:** Tailwind CSS (Glassmorphism UI)
 - **API:** Octokit (GitHub REST API)

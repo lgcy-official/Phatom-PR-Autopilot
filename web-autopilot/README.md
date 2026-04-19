@@ -12,7 +12,7 @@ This is the interactive web dashboard for PR Autopilot, built with Next.js 15 an
 ### 1. Configure Environment
 Create a `.env.local` file in this directory:
 ```env
-GOOGLE_API_KEY=your_gemini_api_key
+CODEX_API_KEY=your_codex_api_key
 GITHUB_TOKEN=your_github_token (optional)
 ```
 

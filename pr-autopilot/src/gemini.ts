@@ -1,7 +1,7 @@
 import { GoogleGenerativeAI, SchemaType } from '@google/generative-ai';
 import { ReviewResponse, ReviewResponseSchema } from './schema';
 
-export class GeminiClient {
+export class CodexClient {
   private genAI: GoogleGenerativeAI;
   private model: any;
 

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { parsePRUrl, GitHubClient } from '@/lib/github';
 import { ContextBuilder } from '@/lib/context';
-import { GeminiClient } from '@/lib/gemini';
+import { CodexClient } from '@/lib/gemini';
 
 export async function POST(req: Request) {
   try {
@@ -11,10 +11,10 @@ export async function POST(req: Request) {
     }
 
     const githubToken = process.env.GITHUB_TOKEN;
-    const googleApiKey = process.env.GOOGLE_API_KEY;
+    const codexApiKey = process.env.CODEX_API_KEY;
 
-    if (!googleApiKey) {
-      throw new Error('GOOGLE_API_KEY not configured');
+    if (!codexApiKey) {
+      throw new Error('CODEX_API_KEY not configured');
     }
 
     const github = new GitHubClient(githubToken);
@@ -24,8 +24,8 @@ export async function POST(req: Request) {
     const contextBuilder = new ContextBuilder(github);
     const context = await contextBuilder.buildContext(prCtx, diff);
 
-    const gemini = new GeminiClient(googleApiKey);
-    const review = await gemini.analyzePR(diff, context);
+    const codex = new CodexClient(codexApiKey);
+    const review = await codex.analyzePR(diff, context);
 
     return NextResponse.json(review);
   } catch (error: any) {

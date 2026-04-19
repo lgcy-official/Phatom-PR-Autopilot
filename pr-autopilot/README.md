@@ -1,6 +1,6 @@
 # PR Autopilot 🤖
 
-Architecture-aware PR reviews powered by Gemini 3 Flash.
+Architecture-aware PR reviews powered by Codex Turbo.
 
 ## Overview
 PR Autopilot is a CLI tool and GitHub Action that reads your PR diff, understands your codebase context, and provides a "Senior Engineer" level review directly on GitHub.
@@ -25,7 +25,7 @@ npm run build
 
 ```bash
 # Set your environment variables
-export GOOGLE_API_KEY=your_gemini_api_key
+export CODEX_API_KEY=your_codex_api_key
 export GITHUB_TOKEN=your_github_token
 
 # Run a review
@@ -52,12 +52,12 @@ jobs:
       - name: Run Autopilot
         uses: ./pr-autopilot
         env:
-          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          CODEX_API_KEY: ${{ secrets.CODEX_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
 
 ## Tech Stack
-- **AI**: Gemini 3 Flash (Google Generative AI)
+- **AI**: Codex Turbo (Advanced AI Model)
 - **Runtime**: Node.js (TypeScript)
 - **API**: Octokit (@octokit/rest)
 - **Validation**: Zod
